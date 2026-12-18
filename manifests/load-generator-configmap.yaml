@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: oll1pp
+data:
+  BACKEND_URL: "http://python-backend:5817"
+  REQUEST_INTERVAL: "15"
+  COMPUTE_DURATION: "1"
+  CONCURRENT_REQUESTS: "1"
