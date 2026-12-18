@@ -40,7 +40,7 @@ data:
     </head>
     <body>
       <h1>Kubernetes homework</h1>
-      <p>Page version: 1</p>
+      <p>Page version: 2</p>
 
       <button onclick="call('/api/message')">Backend message</button>
       <button onclick="call('/api/info')">Backend info</button>
