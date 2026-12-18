@@ -18,7 +18,7 @@ spec:
       terminationGracePeriodSeconds: 5
       containers:
         - name: load-generator
-          image: "ghcr.io/timar-zsombi/python-homework:1.0"
+          image: "ghcr.io/timar-zsombi/python-homework:2.0"
           imagePullPolicy: IfNotPresent
           env:
             - name: APP_MODE
