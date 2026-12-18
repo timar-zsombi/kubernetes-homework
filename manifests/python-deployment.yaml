@@ -23,7 +23,7 @@ spec:
       terminationGracePeriodSeconds: 20
       containers:
         - name: python-backend
-          image: "ghcr.io/timar-zsombi/python-homework:1.0"
+          image: "ghcr.io/timar-zsombi/python-homework:2.0"
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
