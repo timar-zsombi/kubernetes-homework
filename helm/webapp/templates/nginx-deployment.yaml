@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-frontend
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: nginx-frontend
+spec:
+  replicas: {{ .Values.nginx.replicas }}
+  selector:
+    matchLabels:
+      app: nginx-frontend
+  template:
+    metadata:
+      labels:
+        app: nginx-frontend
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/nginx-configmap.yaml") . | sha256sum }}
+    spec:
+      containers:
+        - name: nginx
+          image: "{{ .Values.nginx.image.repository }}:{{ .Values.nginx.image.tag }}"
+          ports:
+            - containerPort: 80
+          env:
+            - name: BACKEND_ADDRESS
+              value: "python-backend:{{ .Values.python.service.port }}"
+          volumeMounts:
+            - name: config
+              mountPath: /etc/nginx/templates
+            - name: html
+              mountPath: /usr/share/nginx/html
+          resources:
+            {{- toYaml .Values.nginx.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: nginx-config
+            items:
+              - key: nginx.conf
+                path: default.conf.template
+        - name: html
+          configMap:
+            name: nginx-config
+            items:
+              - key: index.html
+                path: index.html
