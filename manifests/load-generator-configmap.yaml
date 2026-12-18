@@ -5,6 +5,6 @@ metadata:
   namespace: oll1pp
 data:
   BACKEND_URL: "http://python-backend:5817"
-  REQUEST_INTERVAL: "1"
-  COMPUTE_DURATION: "10"
-  CONCURRENT_REQUESTS: "10"
+  REQUEST_INTERVAL: "15"
+  COMPUTE_DURATION: "1"
+  CONCURRENT_REQUESTS: "1"
