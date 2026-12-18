@@ -1,0 +1,6 @@
+apiVersion: v2
+name: oll1ppHW
+description: Two-tier web application with Nginx, Python, HPA and a load generator
+type: application
+version: 1.0.0
+appVersion: "1.0"
