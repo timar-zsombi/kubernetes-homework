@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import requests
 from flask import Flask, jsonify, request
 
-VERSION = "1.0"
+VERSION = "2.0"
 MAX_SECONDS = 15
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -16,8 +16,7 @@ app = Flask(__name__)
 
 @app.get("/api/message")
 def message():
-    return jsonify(message="Hello from Python!", application="Kubernetes homework")
-
+        return jsonify(message="Hello from Python 2.0!", application="Kubernetes homework")
 
 @app.get("/api/info")
 def info():
