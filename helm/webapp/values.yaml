@@ -39,9 +39,9 @@ nginx:
 loadGenerator:
   replicas: 1
   config:
-    requestInterval: 1
-    computeDuration: 5
-    concurrentRequests: 3
+    requestInterval: 15
+    computeDuration: 1
+    concurrentRequests: 1
   resources:
     requests:
       cpu: 50m
