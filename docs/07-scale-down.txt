@@ -1,0 +1,75 @@
+$ for i in $(seq 1 36); do date +%T; kubectl get hpa -n oll1pp --no-headers; sleep 15; done
+21:56:34
+python-hpa   Deployment/python-backend   cpu: 7%/50%   2     5     5     80m
+21:56:50
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     5     80m
+21:57:05
+python-hpa   Deployment/python-backend   cpu: 8%/50%   2     5     5     80m
+21:57:20
+python-hpa   Deployment/python-backend   cpu: 9%/50%   2     5     5     81m
+21:57:35
+python-hpa   Deployment/python-backend   cpu: 9%/50%   2     5     5     81m
+21:57:50
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     5     81m
+21:58:05
+python-hpa   Deployment/python-backend   cpu: 9%/50%   2     5     5     81m
+21:58:20
+python-hpa   Deployment/python-backend   cpu: 9%/50%   2     5     5     82m
+21:58:36
+python-hpa   Deployment/python-backend   cpu: 7%/50%   2     5     5     82m
+21:58:51
+python-hpa   Deployment/python-backend   cpu: 12%/50%   2     5     5     82m
+21:59:06
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     5     82m
+21:59:21
+python-hpa   Deployment/python-backend   cpu: 9%/50%   2     5     5     83m
+21:59:36
+python-hpa   Deployment/python-backend   cpu: 7%/50%   2     5     5     83m
+21:59:51
+python-hpa   Deployment/python-backend   cpu: 11%/50%   2     5     5     83m
+22:00:06
+python-hpa   Deployment/python-backend   cpu: 9%/50%   2     5     5     83m
+22:00:21
+python-hpa   Deployment/python-backend   cpu: 7%/50%   2     5     5     84m
+22:00:37
+python-hpa   Deployment/python-backend   cpu: 7%/50%   2     5     5     84m
+22:00:52
+python-hpa   Deployment/python-backend   cpu: 8%/50%   2     5     5     84m
+22:01:07
+python-hpa   Deployment/python-backend   cpu: 9%/50%   2     5     5     84m
+22:01:22
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     85m
+22:01:37
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     85m
+22:01:52
+python-hpa   Deployment/python-backend   cpu: 30%/50%   2     5     2     85m
+22:02:07
+python-hpa   Deployment/python-backend   cpu: 26%/50%   2     5     2     85m
+22:02:23
+python-hpa   Deployment/python-backend   cpu: 14%/50%   2     5     2     86m
+22:02:38
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2     5     2     86m
+22:02:53
+python-hpa   Deployment/python-backend   cpu: 15%/50%   2     5     2     86m
+22:03:08
+python-hpa   Deployment/python-backend   cpu: 22%/50%   2     5     2     86m
+22:03:23
+python-hpa   Deployment/python-backend   cpu: 19%/50%   2     5     2     87m
+22:03:38
+python-hpa   Deployment/python-backend   cpu: 26%/50%   2     5     2     87m
+22:03:53
+python-hpa   Deployment/python-backend   cpu: 19%/50%   2     5     2     87m
+22:04:09
+python-hpa   Deployment/python-backend   cpu: 17%/50%   2     5     2     87m
+22:04:24
+python-hpa   Deployment/python-backend   cpu: 16%/50%   2     5     2     88m
+22:04:39
+python-hpa   Deployment/python-backend   cpu: 23%/50%   2     5     2     88m
+
+$ kubectl describe hpa python-hpa -n oll1pp | tail -6
+  Type    Reason             Age                From                       Message
+  ----    ------             ----               ----                       -------
+  Normal  SuccessfulRescale  19m                horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  13m (x2 over 17m)  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  13m                horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  4m19s              horizontal-pod-autoscaler  New size: 2; reason: All metrics below target

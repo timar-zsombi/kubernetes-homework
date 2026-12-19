@@ -1,0 +1,34 @@
+$ helm uninstall webapp -n oll1pp
+release "webapp" uninstalled
+$ sleep 15; kubectl get all,configmap,hpa -n oll1pp
+NAME                                  READY   STATUS        RESTARTS   AGE
+pod/python-backend-5c46f8d8cc-5s4wm   1/1     Terminating   0          4m7s
+pod/python-backend-5c46f8d8cc-7bjzz   1/1     Terminating   0          5m7s
+pod/python-backend-5c46f8d8cc-cwpng   1/1     Terminating   0          5m7s
+pod/python-backend-5c46f8d8cc-mm2mf   1/1     Terminating   0          4m22s
+pod/python-backend-5c46f8d8cc-t6zj8   1/1     Terminating   0          4m22s
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      5m8s
+$ kubectl get ns oll1pp
+NAME     STATUS   AGE
+oll1pp   Active   5m8s
+$ helm list -n oll1pp
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
+$ ./deploy.sh | head -7
+Release "webapp" does not exist. Installing it now.
+NAME: webapp
+LAST DEPLOYED: Fri Dec 18 22:46:18 2026
+NAMESPACE: oll1pp
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+$ kubectl get pods,hpa -n oll1pp
+NAME                                       READY   STATUS    RESTARTS   AGE
+pod/nginx-frontend-698889675f-7qtlp        1/1     Running   0          8s
+pod/python-backend-5c46f8d8cc-jj5px        1/1     Running   0          8s
+pod/python-backend-5c46f8d8cc-xcfxb        1/1     Running   0          8s
+pod/python-load-generator-c5cb9fb8-4f8zj   1/1     Running   0          8s
+
+NAME                                             REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          8s

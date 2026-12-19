@@ -1,0 +1,25 @@
+$ kubectl get pods -n oll1pp -l app=nginx-frontend
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-75f6c796bf-5cm7x   1/1     Running   0          30s
+$ kubectl delete pod nginx-frontend-75f6c796bf-5cm7x -n oll1pp --wait=false
+pod "nginx-frontend-75f6c796bf-5cm7x" deleted
+$ for i in $(seq 1 6); do date +%T; kubectl get pods -n oll1pp -l app=nginx-frontend --no-headers; curl -s -o /dev/null -w "HTTP %{http_code}\n" --max-time 2 http://10.254.2.85:31747/; sleep 2; done
+22:08:21
+nginx-frontend-75f6c796bf-5cm7x   1/1   Terminating   0     31s
+nginx-frontend-75f6c796bf-bgqgd   0/1   Pending       0     0s
+HTTP 000
+22:08:23
+nginx-frontend-75f6c796bf-bgqgd   0/1   ContainerCreating   0     2s
+HTTP 000
+22:08:25
+nginx-frontend-75f6c796bf-bgqgd   1/1   Running   0     4s
+HTTP 200
+22:08:27
+nginx-frontend-75f6c796bf-bgqgd   1/1   Running   0     6s
+HTTP 200
+22:08:29
+nginx-frontend-75f6c796bf-bgqgd   1/1   Running   0     8s
+HTTP 200
+22:08:31
+nginx-frontend-75f6c796bf-bgqgd   1/1   Running   0     10s
+HTTP 200

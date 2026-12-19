@@ -1,0 +1,110 @@
+$ git pull
+kubectl apply -f manifests/python-deployment.yaml -f manifests/load-generator-deployment.yaml
+for i in $(seq 1 15); do date +%T; kubectl get pods -n oll1pp -l app=python-backend --no-headers; curl -s --max-time 3 http://10.254.2.85:31747/api/info; echo; sleep 3; done
+kubectl rollout history deployment/python-backend -n oll1pp
+curl -s http://10.254.2.85:31747/api/message; echo
+deployment.apps/python-backend configured
+deployment.apps/python-load-generator configured
+22:24:20
+python-backend-5c46f8d8cc-m7b7f   1/1   Running             0     122m
+python-backend-5c46f8d8cc-tzzg5   1/1   Running             0     17m
+python-backend-76bb97d7b8-7hvd7   0/1   ContainerCreating   0     0s
+{"hostname":"python-backend-5c46f8d8cc-tzzg5","version":"1.0"}
+
+22:24:23
+python-backend-5c46f8d8cc-m7b7f   1/1   Running             0     122m
+python-backend-5c46f8d8cc-tzzg5   1/1   Running             0     17m
+python-backend-76bb97d7b8-7hvd7   0/1   ContainerCreating   0     3s
+{"hostname":"python-backend-5c46f8d8cc-m7b7f","version":"1.0"}
+
+22:24:26
+python-backend-5c46f8d8cc-m7b7f   1/1   Running             0     122m
+python-backend-5c46f8d8cc-tzzg5   1/1   Running             0     17m
+python-backend-76bb97d7b8-7hvd7   0/1   ContainerCreating   0     7s
+{"hostname":"python-backend-5c46f8d8cc-tzzg5","version":"1.0"}
+
+22:24:30
+python-backend-5c46f8d8cc-m7b7f   1/1   Running   0     122m
+python-backend-5c46f8d8cc-tzzg5   1/1   Running   0     17m
+python-backend-76bb97d7b8-7hvd7   0/1   Running   0     10s
+{"hostname":"python-backend-5c46f8d8cc-m7b7f","version":"1.0"}
+
+22:24:33
+python-backend-5c46f8d8cc-m7b7f   1/1   Running             0     122m
+python-backend-5c46f8d8cc-tzzg5   1/1   Terminating         0     17m
+python-backend-76bb97d7b8-7hvd7   1/1   Running             0     13s
+python-backend-76bb97d7b8-ltcz4   0/1   ContainerCreating   0     2s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:24:36
+python-backend-5c46f8d8cc-m7b7f   1/1   Running             0     123m
+python-backend-5c46f8d8cc-tzzg5   1/1   Terminating         0     17m
+python-backend-76bb97d7b8-7hvd7   1/1   Running             0     16s
+python-backend-76bb97d7b8-ltcz4   0/1   ContainerCreating   0     5s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:24:39
+python-backend-5c46f8d8cc-m7b7f   1/1   Running             0     123m
+python-backend-5c46f8d8cc-tzzg5   1/1   Terminating         0     17m
+python-backend-76bb97d7b8-7hvd7   1/1   Running             0     19s
+python-backend-76bb97d7b8-ltcz4   0/1   ContainerCreating   0     8s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:24:42
+python-backend-5c46f8d8cc-m7b7f   1/1   Running       0     123m
+python-backend-5c46f8d8cc-tzzg5   1/1   Terminating   0     17m
+python-backend-76bb97d7b8-7hvd7   1/1   Running       0     23s
+python-backend-76bb97d7b8-ltcz4   0/1   Running       0     12s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:24:46
+python-backend-5c46f8d8cc-m7b7f   1/1   Running       0     123m
+python-backend-5c46f8d8cc-tzzg5   1/1   Terminating   0     17m
+python-backend-76bb97d7b8-7hvd7   1/1   Running       0     26s
+python-backend-76bb97d7b8-ltcz4   0/1   Running       0     15s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:24:49
+python-backend-5c46f8d8cc-m7b7f   1/1   Terminating   0     123m
+python-backend-5c46f8d8cc-tzzg5   1/1   Terminating   0     17m
+python-backend-76bb97d7b8-7hvd7   1/1   Running       0     29s
+python-backend-76bb97d7b8-ltcz4   1/1   Running       0     18s
+{"hostname":"python-backend-76bb97d7b8-ltcz4","version":"2.0"}
+
+22:24:52
+python-backend-5c46f8d8cc-m7b7f   1/1   Terminating   0     123m
+python-backend-5c46f8d8cc-tzzg5   1/1   Terminating   0     17m
+python-backend-76bb97d7b8-7hvd7   1/1   Running       0     32s
+python-backend-76bb97d7b8-ltcz4   1/1   Running       0     21s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:24:55
+python-backend-5c46f8d8cc-m7b7f   1/1   Terminating   0     123m
+python-backend-76bb97d7b8-7hvd7   1/1   Running       0     35s
+python-backend-76bb97d7b8-ltcz4   1/1   Running       0     24s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:24:59
+python-backend-5c46f8d8cc-m7b7f   1/1   Terminating   0     123m
+python-backend-76bb97d7b8-7hvd7   1/1   Running       0     39s
+python-backend-76bb97d7b8-ltcz4   1/1   Running       0     28s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:25:02
+python-backend-5c46f8d8cc-m7b7f   1/1   Terminating   0     123m
+python-backend-76bb97d7b8-7hvd7   1/1   Running       0     42s
+python-backend-76bb97d7b8-ltcz4   1/1   Running       0     31s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+22:25:05
+python-backend-5c46f8d8cc-m7b7f   1/1   Terminating   0     123m
+python-backend-76bb97d7b8-7hvd7   1/1   Running       0     45s
+python-backend-76bb97d7b8-ltcz4   1/1   Running       0     34s
+{"hostname":"python-backend-76bb97d7b8-7hvd7","version":"2.0"}
+
+deployment.apps/python-backend 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+{"application":"Kubernetes homework","message":"Hello from Python 2.0!"}

@@ -1,0 +1,9 @@
+$ kubectl get hpa -n oll1pp
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 20%/50%   2         5         2          64m
+$ kubectl top pods -n oll1pp
+NAME                                    CPU(cores)   MEMORY(bytes)
+nginx-frontend-75f6c796bf-pp5zp         0m           7Mi
+python-backend-5c46f8d8cc-dr7f5         36m          26Mi
+python-backend-5c46f8d8cc-m7b7f         2m           26Mi
+python-load-generator-57b689cbf-wt2dr   1m           26Mi

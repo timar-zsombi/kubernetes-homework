@@ -1,0 +1,46 @@
+$ kubectl logs -n oll1pp deploy/python-load-generator | head -3
+2026-12-18 21:51:23,104 INFO Load generator started: url=http://python-backend:5817/api/compute interval=1.0s duration=10.0s concurrent=10
+2026-12-18 21:51:33,207 INFO OK host=python-backend-5c46f8d8cc-m7b7f time=10.0s
+2026-12-18 21:51:33,229 INFO OK host=python-backend-5c46f8d8cc-dr7f5 time=10.02s
+
+$ for i in $(seq 1 8); do date +%T; kubectl get hpa -n oll1pp --no-headers; sleep 15; done
+21:53:01
+python-hpa   Deployment/python-backend   cpu: 458%/50%   2     5     5     76m
+21:53:16
+python-hpa   Deployment/python-backend   cpu: 416%/50%   2     5     5     76m
+21:53:32
+python-hpa   Deployment/python-backend   cpu: 378%/50%   2     5     5     77m
+21:53:47
+python-hpa   Deployment/python-backend   cpu: 390%/50%   2     5     5     77m
+21:54:02
+python-hpa   Deployment/python-backend   cpu: 391%/50%   2     5     5     77m
+21:54:17
+python-hpa   Deployment/python-backend   cpu: 400%/50%   2     5     5     77m
+21:54:32
+python-hpa   Deployment/python-backend   cpu: 353%/50%   2     5     5     78m
+21:54:47
+python-hpa   Deployment/python-backend   cpu: 419%/50%   2     5     5     78m
+
+$ kubectl top pods -n oll1pp
+NAME                                     CPU(cores)   MEMORY(bytes)
+nginx-frontend-75f6c796bf-pp5zp          0m           7Mi
+python-backend-5c46f8d8cc-9kh85          468m         26Mi
+python-backend-5c46f8d8cc-dr7f5          454m         26Mi
+python-backend-5c46f8d8cc-hd2hc          417m         26Mi
+python-backend-5c46f8d8cc-m7b7f          452m         26Mi
+python-backend-5c46f8d8cc-p5ndn          161m         26Mi
+python-load-generator-6c97465745-r4vb2   5m           27Mi
+
+$ kubectl describe hpa python-hpa -n oll1pp | tail -12
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas      the desired replica count is more than the maximum replica count
+Events:
+  Type    Reason             Age                    From                       Message
+  ----    ------             ----                   ----                       -------
+  Normal  SuccessfulRescale  8m1s                   horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  2m14s (x2 over 6m15s)  horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  119s                   horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target

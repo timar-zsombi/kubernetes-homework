@@ -1,0 +1,49 @@
+$ kubectl delete -f manifests/
+namespace "oll1pp" deleted
+configmap "load-generator-config" deleted
+deployment.apps "python-load-generator" deleted
+configmap "nginx-config" deleted
+deployment.apps "nginx-frontend" deleted
+service "nginx-frontend" deleted
+deployment.apps "python-backend" deleted
+horizontalpodautoscaler.autoscaling "python-hpa" deleted
+service "python-backend" deleted
+$ kubectl wait --for=delete namespace/oll1pp --timeout=180s
+$ ./deploy.sh
+Release "webapp" does not exist. Installing it now.
+NAME: webapp
+LAST DEPLOYED: Fri Dec 18 22:41:10 2026
+NAMESPACE: oll1pp
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+...
+$ kubectl get all,configmap,hpa -n oll1pp
+NAME                                         READY   STATUS    RESTARTS   AGE
+pod/nginx-frontend-698889675f-w5qq8          1/1     Running   0          12s
+pod/python-backend-5c46f8d8cc-7bjzz          1/1     Running   0          12s
+pod/python-backend-5c46f8d8cc-cwpng          1/1     Running   0          12s
+pod/python-load-generator-5f6d8fd88f-fl9js   1/1     Running   0          12s
+
+NAME                     TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.96.30.226   <none>        80:31747/TCP   13s
+service/python-backend   ClusterIP   10.98.3.242    <none>        5817/TCP       13s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          1/1     1            1           12s
+deployment.apps/python-backend          2/2     2            2           12s
+deployment.apps/python-load-generator   1/1     1            1           12s
+
+NAME                                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-698889675f          1         1         1       12s
+replicaset.apps/python-backend-5c46f8d8cc          2         2         2       12s
+replicaset.apps/python-load-generator-5f6d8fd88f   1         1         1       12s
+
+NAME                                             REFERENCE                   TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: <unknown>/50%   2         5         0          12s
+
+NAME                              DATA   AGE
+configmap/kube-root-ca.crt        1      13s
+configmap/load-generator-config   4      13s
+configmap/nginx-config            2      13s

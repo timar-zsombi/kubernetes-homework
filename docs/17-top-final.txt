@@ -1,0 +1,13 @@
+$ kubectl top nodes
+NAME     CPU(cores)   CPU%   MEMORY(bytes)   MEMORY%
+master   235m         2%     1683Mi          10%
+node-1   3089m        38%    1881Mi          11%
+node-2   3496m        43%    1740Mi          10%
+node-3   2757m        34%    1851Mi          11%
+node-4   2188m        54%    1361Mi          17%
+$ kubectl top pods -n oll1pp
+NAME                                   CPU(cores)   MEMORY(bytes)
+nginx-frontend-698889675f-7qtlp        0m           7Mi
+python-backend-5c46f8d8cc-jj5px        42m          26Mi
+python-backend-5c46f8d8cc-xcfxb        2m           26Mi
+python-load-generator-c5cb9fb8-4f8zj   1m           26Mi

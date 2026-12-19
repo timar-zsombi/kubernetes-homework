@@ -1,0 +1,10 @@
+$ kubectl apply -f manifests/nginx-configmap.yaml
+configmap/nginx-config configured
+$ kubectl rollout restart deployment/nginx-frontend -n oll1pp
+deployment.apps/nginx-frontend restarted
+$ kubectl rollout status deployment/nginx-frontend -n oll1pp --timeout=120s
+Waiting for deployment "nginx-frontend" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "nginx-frontend" rollout to finish: 1 old replicas are pending termination...
+deployment "nginx-frontend" successfully rolled out
+$ curl -s http://10.254.2.85:31747/ | grep "Page version"
+  <p>Page version: 2</p>

@@ -1,0 +1,34 @@
+$ kubectl get pods -n oll1pp -l app=python-backend
+NAME                              READY   STATUS    RESTARTS   AGE
+python-backend-5c46f8d8cc-hd2hc   1/1     Running   0          15m
+python-backend-5c46f8d8cc-m7b7f   1/1     Running   0          105m
+$ kubectl delete pod python-backend-5c46f8d8cc-hd2hc -n oll1pp --wait=false
+pod "python-backend-5c46f8d8cc-hd2hc" deleted
+$ for i in $(seq 1 8); do date +%T; kubectl get pods -n oll1pp -l app=python-backend --no-headers; sleep 3; done
+22:07:04
+python-backend-5c46f8d8cc-hd2hc   1/1   Terminating   0     15m
+python-backend-5c46f8d8cc-m7b7f   1/1   Running       0     105m
+python-backend-5c46f8d8cc-tzzg5   0/1   Pending       0     1s
+22:07:08
+python-backend-5c46f8d8cc-hd2hc   1/1   Terminating   0     15m
+python-backend-5c46f8d8cc-m7b7f   1/1   Running       0     105m
+python-backend-5c46f8d8cc-tzzg5   0/1   Running       0     4s
+22:07:11
+python-backend-5c46f8d8cc-hd2hc   1/1   Terminating   0     15m
+python-backend-5c46f8d8cc-m7b7f   1/1   Running       0     105m
+python-backend-5c46f8d8cc-tzzg5   1/1   Running       0     7s
+22:07:24
+python-backend-5c46f8d8cc-hd2hc   1/1   Terminating   0     15m
+python-backend-5c46f8d8cc-m7b7f   1/1   Running       0     105m
+python-backend-5c46f8d8cc-tzzg5   1/1   Running       0     20s
+22:07:27
+python-backend-5c46f8d8cc-m7b7f   1/1   Running   0     105m
+python-backend-5c46f8d8cc-tzzg5   1/1   Running   0     23s
+$ kubectl get hpa -n oll1pp
+NAME         REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2         5         2          91m
+$ for i in 1 2 3 4; do curl -s http://10.254.2.85:31747/api/info; echo; done
+{"hostname":"python-backend-5c46f8d8cc-m7b7f","version":"1.0"}
+{"hostname":"python-backend-5c46f8d8cc-m7b7f","version":"1.0"}
+{"hostname":"python-backend-5c46f8d8cc-tzzg5","version":"1.0"}
+{"hostname":"python-backend-5c46f8d8cc-tzzg5","version":"1.0"}

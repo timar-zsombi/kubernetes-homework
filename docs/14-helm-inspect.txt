@@ -1,0 +1,36 @@
+$ helm list -n oll1pp
+NAME    NAMESPACE  REVISION  UPDATED                                  STATUS    CHART           APP VERSION
+webapp  oll1pp     1         2026-12-18 22:41:10.113259041 +0000 UTC  deployed  oll1ppHW-1.0.0  1.0
+
+$ helm status webapp -n oll1pp | head -8
+NAME: webapp
+LAST DEPLOYED: Fri Dec 18 22:41:10 2026
+NAMESPACE: oll1pp
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+
+$ helm get values webapp -n oll1pp --all | head -20
+COMPUTED VALUES:
+hpa:
+  maxReplicas: 5
+  minReplicas: 2
+  targetCPUUtilizationPercentage: 50
+loadGenerator:
+  config:
+    computeDuration: 5
+    concurrentRequests: 3
+    requestInterval: 1
+  replicas: 1
+  resources:
+    limits:
+      cpu: 200m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+...
+
+$ kubectl get hpa -n oll1pp
+NAME         REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 227%/50%   2         5         5          2m8s

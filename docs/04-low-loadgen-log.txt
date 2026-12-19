@@ -1,0 +1,6 @@
+$ kubectl logs -n oll1pp deploy/python-load-generator | head -5
+2026-12-18 21:38:52,117 INFO Load generator started: url=http://python-backend:5817/api/compute interval=15.0s duration=1.0s concurrent=1
+2026-12-18 21:38:53,140 INFO OK host=python-backend-5c46f8d8cc-m7b7f time=1.0s
+2026-12-18 21:39:09,193 INFO OK host=python-backend-5c46f8d8cc-m7b7f time=1.04s
+2026-12-18 21:39:25,202 INFO OK host=python-backend-5c46f8d8cc-m7b7f time=1.0s
+2026-12-18 21:39:41,217 INFO OK host=python-backend-5c46f8d8cc-m7b7f time=1.0s

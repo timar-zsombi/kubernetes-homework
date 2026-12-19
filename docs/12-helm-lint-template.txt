@@ -1,0 +1,23 @@
+$ helm lint ./helm/webapp
+==> Linting ./helm/webapp
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+$ helm template webapp ./helm/webapp --namespace oll1pp | grep -E "^kind:|^  name:"
+kind: ConfigMap
+  name: load-generator-config
+kind: ConfigMap
+  name: nginx-config
+kind: Service
+  name: nginx-frontend
+kind: Service
+  name: python-backend
+kind: Deployment
+  name: python-load-generator
+kind: Deployment
+  name: nginx-frontend
+kind: Deployment
+  name: python-backend
+kind: HorizontalPodAutoscaler
+  name: python-hpa

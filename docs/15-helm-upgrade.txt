@@ -1,0 +1,28 @@
+$ ./deploy.sh | head -7
+Release "webapp" has been upgraded. Happy Helming!
+NAME: webapp
+LAST DEPLOYED: Fri Dec 18 22:44:56 2026
+NAMESPACE: oll1pp
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+$ kubectl get pods -n oll1pp
+NAME                                     READY   STATUS        RESTARTS   AGE
+nginx-frontend-698889675f-w5qq8          1/1     Running       0          3m51s
+python-backend-5c46f8d8cc-5s4wm          1/1     Running       0          2m51s
+python-backend-5c46f8d8cc-7bjzz          1/1     Running       0          3m51s
+python-backend-5c46f8d8cc-cwpng          1/1     Running       0          3m51s
+python-backend-5c46f8d8cc-mm2mf          1/1     Running       0          3m6s
+python-backend-5c46f8d8cc-t6zj8          1/1     Running       0          3m6s
+python-load-generator-5f6d8fd88f-fl9js   1/1     Terminating   0          3m51s
+python-load-generator-c5cb9fb8-q6n2b     1/1     Running       0          5s
+$ kubectl get hpa -n oll1pp
+NAME         REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 188%/50%   2         5         5          3m51s
+$ kubectl logs -n oll1pp deploy/python-load-generator | head -2
+2026-12-18 22:45:04,540 INFO Load generator started: url=http://python-backend:5817/api/compute interval=15.0s duration=1.0s concurrent=1
+2026-12-18 22:45:05,564 INFO OK host=python-backend-5c46f8d8cc-t6zj8 time=1.0s
+$ helm history webapp -n oll1pp
+REVISION  UPDATED                   STATUS      CHART           APP VERSION  DESCRIPTION
+1         Fri Dec 18 22:41:10 2026  superseded  oll1ppHW-1.0.0  1.0          Install complete
+2         Fri Dec 18 22:44:56 2026  deployed    oll1ppHW-1.0.0  1.0          Upgrade complete

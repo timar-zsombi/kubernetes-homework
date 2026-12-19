@@ -1,0 +1,30 @@
+$ kubectl logs -n oll1pp deploy/python-load-generator | head -3
+2026-12-18 21:44:44,232 INFO Load generator started: url=http://python-backend:5817/api/compute interval=12.0s duration=2.0s concurrent=1
+2026-12-18 21:44:46,256 INFO OK host=python-backend-5c46f8d8cc-dr7f5 time=2.0s
+2026-12-18 21:45:00,295 INFO OK host=python-backend-5c46f8d8cc-m7b7f time=2.03s
+
+$ kubectl get hpa -n oll1pp
+NAME         REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 1%/50%   2         5         4          71m
+
+$ kubectl top pods -n oll1pp
+NAME                                     CPU(cores)   MEMORY(bytes)
+nginx-frontend-75f6c796bf-pp5zp          0m           7Mi
+python-backend-5c46f8d8cc-7l5vk          1m           26Mi
+python-backend-5c46f8d8cc-dr7f5          77m          26Mi
+python-backend-5c46f8d8cc-m7b7f          1m           26Mi
+python-load-generator-569cd7c4dd-v4cfr   1m           26Mi
+
+$ kubectl describe hpa python-hpa -n oll1pp | tail -12
+Deployment pods:                                       4 current / 4 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  2m54s  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  68s    horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
